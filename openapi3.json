@@ -1,0 +1,1427 @@
+{
+    "openapi": "3.0.0",
+    "x-origin": [
+        {
+            "url": "http://127.0.0.1:8000/swagger/?format=openapi",
+            "format": "swagger",
+            "version": "2.0",
+            "converter": {
+                "url": "https://github.com/mermade/oas-kit",
+                "version": "7.0.8"
+            }
+        }
+    ],
+    "info": {
+        "title": "API de Gestão de Finanças",
+        "description": "Gerenciador de dividas",
+        "contact": {
+            "email": "wilian.santos.dev@outlook.com"
+        },
+        "license": {
+            "name": "BSD License"
+        },
+        "version": "v1"
+    },
+    "security": [
+        {
+            "Basic": []
+        }
+    ],
+    "paths": {
+        "/finance/auth/": {
+            "post": {
+                "operationId": "finance_auth_create",
+                "description": "Rota para verificar se o usuário esta logado.",
+                "responses": {
+                    "200": {
+                        "description": "Remoção dos cookies concluída",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Message"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": []
+        },
+        "/finance/category/": {
+            "get": {
+                "operationId": "finance_category_list",
+                "description": "",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "A search term.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Category"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "post": {
+                "operationId": "finance_category_create",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/Category"
+                },
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Category"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": []
+        },
+        "/finance/category/{id}/": {
+            "get": {
+                "operationId": "finance_category_read",
+                "description": "",
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Category"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "put": {
+                "operationId": "finance_category_update",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/Category"
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Category"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "patch": {
+                "operationId": "finance_category_partial_update",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/Category"
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Category"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "delete": {
+                "operationId": "finance_category_delete",
+                "description": "",
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "description": "A unique integer value identifying this category.",
+                    "required": true,
+                    "schema": {
+                        "type": "integer"
+                    }
+                }
+            ]
+        },
+        "/finance/debt-installment/": {
+            "get": {
+                "operationId": "finance_debt-installment_list",
+                "description": "",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "A search term.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/DebtInstallment"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "post": {
+                "operationId": "finance_debt-installment_create",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/DebtInstallment"
+                },
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DebtInstallment"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": []
+        },
+        "/finance/debt-installment/{id}/": {
+            "get": {
+                "operationId": "finance_debt-installment_read",
+                "description": "",
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DebtInstallment"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "put": {
+                "operationId": "finance_debt-installment_update",
+                "description": "Permite marcar/desmarcar parcelas individuais como pagas",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/DebtInstallment"
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DebtInstallment"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "patch": {
+                "operationId": "finance_debt-installment_partial_update",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/DebtInstallment"
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/DebtInstallment"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "delete": {
+                "operationId": "finance_debt-installment_delete",
+                "description": "Permite exclusão manual de parcelas (se necessário)",
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "description": "A unique integer value identifying this debt installment.",
+                    "required": true,
+                    "schema": {
+                        "type": "integer"
+                    }
+                }
+            ]
+        },
+        "/finance/debt/": {
+            "get": {
+                "operationId": "finance_debt_list",
+                "description": "",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "A search term.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "ordering",
+                        "in": "query",
+                        "description": "Which field to use when ordering the results.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Debt"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "post": {
+                "operationId": "finance_debt_create",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/Debt"
+                },
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Debt"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": []
+        },
+        "/finance/debt/{id}/": {
+            "get": {
+                "operationId": "finance_debt_read",
+                "description": "",
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Debt"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "put": {
+                "operationId": "finance_debt_update",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/Debt"
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Debt"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "patch": {
+                "operationId": "finance_debt_partial_update",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/Debt"
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Debt"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "delete": {
+                "operationId": "finance_debt_delete",
+                "description": "",
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "description": "A unique integer value identifying this debt.",
+                    "required": true,
+                    "schema": {
+                        "type": "integer"
+                    }
+                }
+            ]
+        },
+        "/finance/logout/": {
+            "post": {
+                "operationId": "finance_logout_create",
+                "description": "Rota para realizar logout do usuário removendo os cookies de autenticação.",
+                "responses": {
+                    "205": {
+                        "description": "Remoção dos cookies concluída",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Message"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": []
+        },
+        "/finance/transaction/": {
+            "get": {
+                "operationId": "finance_transaction_list",
+                "description": "",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "A search term.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "ordering",
+                        "in": "query",
+                        "description": "Which field to use when ordering the results.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Transaction"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "post": {
+                "operationId": "finance_transaction_create",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/Transaction"
+                },
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Transaction"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": []
+        },
+        "/finance/transaction/{id}/": {
+            "get": {
+                "operationId": "finance_transaction_read",
+                "description": "",
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Transaction"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "put": {
+                "operationId": "finance_transaction_update",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/Transaction"
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Transaction"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "patch": {
+                "operationId": "finance_transaction_partial_update",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/Transaction"
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Transaction"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "delete": {
+                "operationId": "finance_transaction_delete",
+                "description": "",
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "description": "A unique integer value identifying this transaction.",
+                    "required": true,
+                    "schema": {
+                        "type": "integer"
+                    }
+                }
+            ]
+        },
+        "/finance/user-summary/": {
+            "get": {
+                "operationId": "finance_user-summary_list",
+                "description": "",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "A search term.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/UserFinanceSummary"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "post": {
+                "operationId": "finance_user-summary_create",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/UserFinanceSummary"
+                },
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserFinanceSummary"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": []
+        },
+        "/finance/user-summary/{id}/": {
+            "get": {
+                "operationId": "finance_user-summary_read",
+                "description": "",
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserFinanceSummary"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "put": {
+                "operationId": "finance_user-summary_update",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/UserFinanceSummary"
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserFinanceSummary"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "patch": {
+                "operationId": "finance_user-summary_partial_update",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/UserFinanceSummary"
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserFinanceSummary"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "delete": {
+                "operationId": "finance_user-summary_delete",
+                "description": "",
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "description": "A unique integer value identifying this user finance summary.",
+                    "required": true,
+                    "schema": {
+                        "type": "integer"
+                    }
+                }
+            ]
+        },
+        "/finance/user/": {
+            "get": {
+                "operationId": "finance_user_list",
+                "description": "",
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/User"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "post": {
+                "operationId": "finance_user_create",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/User"
+                },
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": []
+        },
+        "/finance/user/{id}/": {
+            "get": {
+                "operationId": "finance_user_read",
+                "description": "",
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "put": {
+                "operationId": "finance_user_update",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/User"
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "patch": {
+                "operationId": "finance_user_partial_update",
+                "description": "",
+                "requestBody": {
+                    "$ref": "#/components/requestBodies/User"
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/User"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "delete": {
+                "operationId": "finance_user_delete",
+                "description": "",
+                "responses": {
+                    "204": {
+                        "description": ""
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "id",
+                    "in": "path",
+                    "description": "A unique integer value identifying this usuário.",
+                    "required": true,
+                    "schema": {
+                        "type": "integer"
+                    }
+                }
+            ]
+        },
+        "/token/": {
+            "post": {
+                "operationId": "token_create",
+                "summary": "Login com JWT e retorno via cookies",
+                "description": "Autentica o usuário, retorna `user_id` no corpo e define os tokens JWT criptografados em cookies.",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TokenObtainPair"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/CustomTokenResponse"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "token"
+                ]
+            },
+            "parameters": []
+        },
+        "/token/refresh/": {
+            "post": {
+                "operationId": "token_refresh_create",
+                "description": "",
+                "requestBody": {
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/TokenRefresh"
+                            }
+                        }
+                    },
+                    "required": true
+                },
+                "responses": {
+                    "201": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/TokenRefresh"
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "token"
+                ]
+            },
+            "parameters": []
+        }
+    },
+    "servers": [
+        {
+            "url": "http://127.0.0.1:8000/api"
+        }
+    ],
+    "components": {
+        "requestBodies": {
+            "UserFinanceSummary": {
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/UserFinanceSummary"
+                        }
+                    }
+                },
+                "required": true
+            },
+            "Debt": {
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Debt"
+                        }
+                    }
+                },
+                "required": true
+            },
+            "Category": {
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Category"
+                        }
+                    }
+                },
+                "required": true
+            },
+            "DebtInstallment": {
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/DebtInstallment"
+                        }
+                    }
+                },
+                "required": true
+            },
+            "Transaction": {
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/Transaction"
+                        }
+                    }
+                },
+                "required": true
+            },
+            "User": {
+                "content": {
+                    "application/json": {
+                        "schema": {
+                            "$ref": "#/components/schemas/User"
+                        }
+                    }
+                },
+                "required": true
+            }
+        },
+        "securitySchemes": {
+            "Basic": {
+                "type": "http",
+                "scheme": "basic"
+            }
+        },
+        "schemas": {
+            "Message": {
+                "required": [
+                    "detail"
+                ],
+                "type": "object",
+                "properties": {
+                    "detail": {
+                        "title": "Detail",
+                        "description": "Mensagem de informação",
+                        "type": "string",
+                        "minLength": 1
+                    }
+                }
+            },
+            "Category": {
+                "required": [
+                    "name",
+                    "type",
+                    "user"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "name": {
+                        "title": "Name",
+                        "type": "string",
+                        "maxLength": 100,
+                        "minLength": 1
+                    },
+                    "type": {
+                        "title": "Type",
+                        "type": "string",
+                        "enum": [
+                            "income",
+                            "expense",
+                            "both"
+                        ]
+                    },
+                    "user": {
+                        "title": "User",
+                        "type": "integer"
+                    }
+                }
+            },
+            "DebtInstallment": {
+                "required": [
+                    "installment_number",
+                    "installment_amount",
+                    "due_date",
+                    "debt"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "installment_number": {
+                        "title": "Installment number",
+                        "type": "integer",
+                        "maximum": 2147483647,
+                        "minimum": -2147483648
+                    },
+                    "installment_amount": {
+                        "title": "Installment amount",
+                        "type": "string",
+                        "format": "decimal"
+                    },
+                    "due_date": {
+                        "title": "Due date",
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "paid": {
+                        "title": "Paid",
+                        "type": "boolean"
+                    },
+                    "debt": {
+                        "title": "Debt",
+                        "type": "integer"
+                    }
+                }
+            },
+            "Debt": {
+                "required": [
+                    "description",
+                    "total_amount",
+                    "installment_count",
+                    "start_date",
+                    "user"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "description": {
+                        "title": "Description",
+                        "type": "string",
+                        "maxLength": 255,
+                        "minLength": 1
+                    },
+                    "total_amount": {
+                        "title": "Total amount",
+                        "type": "string",
+                        "format": "decimal"
+                    },
+                    "installment_count": {
+                        "title": "Installment count",
+                        "type": "integer",
+                        "maximum": 2147483647,
+                        "minimum": -2147483648
+                    },
+                    "start_date": {
+                        "title": "Start date",
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "paid_off": {
+                        "title": "Paid off",
+                        "type": "boolean"
+                    },
+                    "user": {
+                        "title": "User",
+                        "type": "integer"
+                    }
+                }
+            },
+            "Transaction": {
+                "required": [
+                    "type",
+                    "amount",
+                    "description",
+                    "date",
+                    "user"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "type": {
+                        "title": "Type",
+                        "type": "string",
+                        "enum": [
+                            "income",
+                            "expense"
+                        ]
+                    },
+                    "amount": {
+                        "title": "Amount",
+                        "type": "string",
+                        "format": "decimal"
+                    },
+                    "description": {
+                        "title": "Description",
+                        "type": "string",
+                        "maxLength": 255,
+                        "minLength": 1
+                    },
+                    "date": {
+                        "title": "Date",
+                        "type": "string",
+                        "format": "date"
+                    },
+                    "recurring": {
+                        "title": "Recurring",
+                        "type": "boolean"
+                    },
+                    "notes": {
+                        "title": "Notes",
+                        "type": "string",
+                        "nullable": true
+                    },
+                    "user": {
+                        "title": "User",
+                        "type": "integer"
+                    },
+                    "category": {
+                        "title": "Category",
+                        "type": "integer",
+                        "nullable": true
+                    }
+                }
+            },
+            "UserFinanceSummary": {
+                "required": [
+                    "user"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "total_income": {
+                        "title": "Total income",
+                        "type": "string",
+                        "format": "decimal"
+                    },
+                    "total_expense": {
+                        "title": "Total expense",
+                        "type": "string",
+                        "format": "decimal"
+                    },
+                    "current_balance": {
+                        "title": "Current balance",
+                        "type": "string",
+                        "format": "decimal"
+                    },
+                    "user": {
+                        "title": "User",
+                        "type": "integer"
+                    }
+                }
+            },
+            "User": {
+                "required": [
+                    "password",
+                    "username"
+                ],
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "title": "ID",
+                        "type": "integer",
+                        "readOnly": true
+                    },
+                    "password": {
+                        "title": "Senha",
+                        "type": "string",
+                        "maxLength": 128,
+                        "minLength": 1
+                    },
+                    "username": {
+                        "title": "Usuário",
+                        "description": "Obrigatório. 150 caracteres ou menos. Letras, números e @/./+/-/_ apenas.",
+                        "type": "string",
+                        "pattern": "^[\\w.@+-]+$",
+                        "maxLength": 150,
+                        "minLength": 1
+                    },
+                    "first_name": {
+                        "title": "Primeiro nome",
+                        "type": "string",
+                        "maxLength": 150
+                    },
+                    "last_name": {
+                        "title": "Último nome",
+                        "type": "string",
+                        "maxLength": 150
+                    },
+                    "email": {
+                        "title": "Endereço de email",
+                        "type": "string",
+                        "format": "email",
+                        "maxLength": 254
+                    }
+                }
+            },
+            "TokenObtainPair": {
+                "required": [
+                    "username",
+                    "password"
+                ],
+                "type": "object",
+                "properties": {
+                    "username": {
+                        "title": "Username",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "password": {
+                        "title": "Password",
+                        "type": "string",
+                        "minLength": 1
+                    }
+                }
+            },
+            "CustomTokenResponse": {
+                "required": [
+                    "detail",
+                    "user_id"
+                ],
+                "type": "object",
+                "properties": {
+                    "detail": {
+                        "title": "Detail",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "user_id": {
+                        "title": "User id",
+                        "type": "integer"
+                    }
+                }
+            },
+            "TokenRefresh": {
+                "required": [
+                    "refresh"
+                ],
+                "type": "object",
+                "properties": {
+                    "refresh": {
+                        "title": "Refresh",
+                        "type": "string",
+                        "minLength": 1
+                    },
+                    "access": {
+                        "title": "Access",
+                        "type": "string",
+                        "readOnly": true,
+                        "minLength": 1
+                    }
+                }
+            }
+        }
+    }
+}
