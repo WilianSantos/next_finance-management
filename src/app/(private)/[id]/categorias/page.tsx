@@ -22,7 +22,7 @@ import {
 } from '@/client/finance/finance'
 import { Category } from '@/client/schemas'
 
-export default function Categorias({ params }: { params: { id: string } }) {
+export default function CategoriesPage({ params }: { params: { id: string } }) {
   const [modalOpen, setModalOpen] = useState(false)
   const [categoryEditing, setCategoryEditing] = useState<Category | null>(null)
 
@@ -30,7 +30,7 @@ export default function Categorias({ params }: { params: { id: string } }) {
 
   const { id } = use(params)
 
-  const { data } = useFinanceCategoryList({ search: id })
+  const { data } = useFinanceCategoryList()
   const { mutate } = useFinanceCategoryDelete()
 
   const categories = data

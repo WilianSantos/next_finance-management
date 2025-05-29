@@ -2552,6 +2552,10 @@ export function useFinanceTransactionRead<
   return query
 }
 
+/**
+ * Override update para garantir que mudanças via API também atualizem o resumo corretamente.
+Mesmo que o model já trate isso, é uma camada extra de segurança para bulk updates.
+ */
 export const financeTransactionUpdate = (
   id: number,
   transactionBody: TransactionBody,
@@ -2721,6 +2725,9 @@ export const useFinanceTransactionPartialUpdate = <
 
   return useMutation(mutationOptions, queryClient)
 }
+/**
+ * Override destroy para garantir que exclusões via API também atualizem o resumo.
+ */
 export const financeTransactionDelete = (
   id: number,
   options?: SecondParameter<typeof customFetcher>

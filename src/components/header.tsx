@@ -1,7 +1,7 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, useRouter } from 'next/navigation'
 import { Button } from '@/components/ui/button'
 import {
   PieChart,
@@ -12,9 +12,23 @@ import {
   DollarSign,
   Tag
 } from 'lucide-react'
+import { useFinanceLogoutCreate } from '@/client/finance/finance'
+import { useEffect } from 'react'
 
 export function Header({ id }: { id: string }) {
   const pathname = usePathname()
+  const router = useRouter()
+  const { mutate: mutateLogout, isSuccess } = useFinanceLogoutCreate()
+
+  const haldleLogout = () => {
+    mutateLogout()
+  }
+
+  useEffect(() => {
+    if (isSuccess) {
+      router.push('/login')
+    }
+  })
 
   // Change the condition to check for public routes
   if (pathname === '/login' || pathname === '/cadastro') {
@@ -62,6 +76,7 @@ export function Header({ id }: { id: string }) {
             variant="ghost"
             size="sm"
             className="text-gray-600 hover:text-gray-900"
+            onClick={haldleLogout}
           >
             <LogOut className="w-4 h-4 mr-2" />
             Sair

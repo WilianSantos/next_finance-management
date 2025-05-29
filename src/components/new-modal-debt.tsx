@@ -75,9 +75,8 @@ export function NewModalDebt({
             description: debtInitial?.description || '',
             totalAmount: debtInitial?.total_amount || '0',
             installmentCount: debtInitial?.installment_count || 1,
-            interest: debtInitial?.interest || '',
             startDate: debtInitial?.start_date || '',
-            paidOff: debtInitial?.paid_off ?? false
+            paidOff: debtInitial?.paid_off || false
           }}
           validationSchema={Yup.object({
             description: Yup.string().required('Digite uma descrição'),
@@ -97,7 +96,6 @@ export function NewModalDebt({
               start_date: string
               installment_count: string
               total_amount: string
-              interest: string
               paid_off: string
               detail: string
             }
@@ -111,23 +109,25 @@ export function NewModalDebt({
                     user: Number(userId),
                     installment_count: Number(values.installmentCount),
                     total_amount: values.totalAmount,
-                    interest: values.interest,
                     paid_off: values.paidOff
                   }
                 },
                 {
                   onSuccess: () => {
                     setMessageSuccess('Divida atualizada.')
-                    setSubmitting(false)
-                    onOpenChange(false)
+
                     queryClient.invalidateQueries({
                       queryKey: ['/finance/debt/']
                     })
                     queryClient.invalidateQueries({
                       queryKey: ['/finance/debt-installment/']
                     })
-                    setMessageSuccess('')
-                    setMessageError('')
+                    setTimeout(() => {
+                      setMessageSuccess('')
+                      setMessageError('')
+                      onOpenChange(false)
+                      setSubmitting(false)
+                    }, 2000)
                   },
                   // eslint-disable-next-line @typescript-eslint/no-explicit-any
                   onError: (error: any) => {
@@ -136,7 +136,6 @@ export function NewModalDebt({
                     setErrors({
                       description: err.description || '',
                       installmentCount: err.installment_count || '',
-                      interest: err.interest || '',
                       paidOff: err.paid_off || '',
                       startDate: err.start_date || '',
                       totalAmount: err.total_amount || ''
@@ -157,23 +156,25 @@ export function NewModalDebt({
                     user: Number(userId),
                     installment_count: Number(values.installmentCount),
                     total_amount: values.totalAmount,
-                    interest: values.interest,
                     paid_off: values.paidOff
                   }
                 },
                 {
                   onSuccess: () => {
                     setMessageSuccess('Divida criada.')
-                    setSubmitting(false)
-                    onOpenChange(false)
+
                     queryClient.invalidateQueries({
                       queryKey: ['/finance/debt/']
                     })
                     queryClient.invalidateQueries({
                       queryKey: ['/finance/debt-installment/']
                     })
-                    setMessageSuccess('')
-                    setMessageError('')
+                    setTimeout(() => {
+                      setMessageSuccess('')
+                      setMessageError('')
+                      onOpenChange(false)
+                      setSubmitting(false)
+                    }, 2000)
                   },
                   // eslint-disable-next-line @typescript-eslint/no-explicit-any
                   onError: (error: any) => {
@@ -182,7 +183,6 @@ export function NewModalDebt({
                     setErrors({
                       description: err.description || '',
                       installmentCount: err.installment_count || '',
-                      interest: err.interest || '',
                       paidOff: err.paid_off || '',
                       startDate: err.start_date || '',
                       totalAmount: err.total_amount || ''
@@ -224,16 +224,20 @@ export function NewModalDebt({
                       errors.description}
                   </p>
                 </div>
-                <div className="flex items-start justify-center flex-col">
-                  <Label htmlFor="paidOff">Dívida paga</Label>
-                  <Checkbox
-                    id="paidOff"
-                    name="paidOff"
-                    onCheckedChange={(val) => setFieldValue('paidOff', val)}
-                    onBlur={handleBlur}
-                    checked={values.paidOff}
-                    className="bg-gray-50 mt-2"
-                  />
+
+                <div>
+                  <div className="flex items-center space-x-2">
+                    <Checkbox
+                      id="paidOff"
+                      name="paidOff"
+                      checked={values.paidOff}
+                      onBlur={handleBlur}
+                      onCheckedChange={(checked) =>
+                        setFieldValue('paidOff', checked as boolean)
+                      }
+                    />
+                    <Label htmlFor="paidOff">Dívida paga</Label>
+                  </div>
                   <p className="text-sm text-red-500 p-1">
                     {errors.paidOff && touched.paidOff && errors.paidOff}
                   </p>

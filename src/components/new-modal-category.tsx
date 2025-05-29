@@ -103,13 +103,16 @@ export function NewModalCategory({
                 {
                   onSuccess: () => {
                     setMessageSuccess('Categoria atualizada.')
-                    setSubmitting(false)
-                    onOpenChange(false)
+
                     queryClient.invalidateQueries({
                       queryKey: ['/finance/category/']
                     })
-                    setMessageSuccess('')
-                    setMessageError('')
+                    setTimeout(() => {
+                      setMessageSuccess('')
+                      setMessageError('')
+                      onOpenChange(false)
+                      setSubmitting(false)
+                    }, 2000)
                   },
                   // eslint-disable-next-line @typescript-eslint/no-explicit-any
                   onError: (error: any) => {
@@ -147,13 +150,16 @@ export function NewModalCategory({
                 {
                   onSuccess: () => {
                     setMessageSuccess('Categoria criada.')
-                    setSubmitting(false)
-                    onOpenChange(false)
+
                     queryClient.invalidateQueries({
                       queryKey: ['/finance/category/']
                     })
-                    setMessageSuccess('')
-                    setMessageError('')
+                    setTimeout(() => {
+                      setMessageSuccess('')
+                      setMessageError('')
+                      onOpenChange(false)
+                      setSubmitting(false)
+                    }, 2000)
                   },
                   // eslint-disable-next-line @typescript-eslint/no-explicit-any
                   onError: (error: any) => {

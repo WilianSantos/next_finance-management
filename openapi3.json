@@ -54,17 +54,6 @@
             "get": {
                 "operationId": "finance_category_list",
                 "description": "",
-                "parameters": [
-                    {
-                        "name": "search",
-                        "in": "query",
-                        "description": "A search term.",
-                        "required": false,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
                 "responses": {
                     "200": {
                         "description": "",
@@ -200,17 +189,6 @@
             "get": {
                 "operationId": "finance_debt-installment_list",
                 "description": "",
-                "parameters": [
-                    {
-                        "name": "search",
-                        "in": "query",
-                        "description": "A search term.",
-                        "required": false,
-                        "schema": {
-                            "type": "string"
-                        }
-                    }
-                ],
                 "responses": {
                     "200": {
                         "description": "",
@@ -608,7 +586,7 @@
             },
             "put": {
                 "operationId": "finance_transaction_update",
-                "description": "",
+                "description": "Override update para garantir que mudanças via API também atualizem o resumo corretamente.\nMesmo que o model já trate isso, é uma camada extra de segurança para bulk updates.",
                 "requestBody": {
                     "$ref": "#/components/requestBodies/Transaction"
                 },
@@ -652,7 +630,7 @@
             },
             "delete": {
                 "operationId": "finance_transaction_delete",
-                "description": "",
+                "description": "Override destroy para garantir que exclusões via API também atualizem o resumo.",
                 "responses": {
                     "204": {
                         "description": ""
@@ -1285,6 +1263,16 @@
                     },
                     "category": {
                         "title": "Category",
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "debt": {
+                        "title": "Debt",
+                        "type": "integer",
+                        "nullable": true
+                    },
+                    "installment": {
+                        "title": "Installment",
                         "type": "integer",
                         "nullable": true
                     }

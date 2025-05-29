@@ -40,7 +40,7 @@ export default function DebtPage({ params }: { params: { id: string } }) {
 
   const { id } = use(params)
 
-  const { data: dataDebt } = useFinanceDebtList({ search: id })
+  const { data: dataDebt } = useFinanceDebtList()
   const { data: dataDebtInstallment } = useFinanceDebtInstallmentList()
   const { mutate: mutateDebtInstallmentUpdate } =
     useFinanceDebtInstallmentPartialUpdate()
@@ -74,34 +74,36 @@ export default function DebtPage({ params }: { params: { id: string } }) {
     return undefined
   }
 
-  const sortedDebts = debts?.slice().sort((a, b) => {
-    // Primeiro critério: dívidas não pagas vêm primeiro
-    if (a.paid_off !== b.paid_off) {
-      return a.paid_off ? 1 : -1
-    }
+  const sortedDebts = debts
+    ? debts?.slice().sort((a, b) => {
+        // Primeiro critério: dívidas não pagas vêm primeiro
+        if (a.paid_off !== b.paid_off) {
+          return a.paid_off ? 1 : -1
+        }
 
-    // Se ambas têm o mesmo status de pagamento, ordenar por data
-    const aInstallment = getCurrentInstallment(a.id)
-    const bInstallment = getCurrentInstallment(b.id)
+        // Se ambas têm o mesmo status de pagamento, ordenar por data
+        const aInstallment = getCurrentInstallment(a.id)
+        const bInstallment = getCurrentInstallment(b.id)
 
-    const aDate = new Date(aInstallment?.due_date || 0)
-    const bDate = new Date(bInstallment?.due_date || 0)
+        const aDate = new Date(aInstallment?.due_date || 0)
+        const bDate = new Date(bInstallment?.due_date || 0)
 
-    // Se uma das datas é inválida, colocar por último automaticidade
-    if (!aInstallment?.due_date && !bInstallment?.due_date) {
-      return 0 // Ambas sem data, manter ordem atual
-    }
-    if (!aInstallment?.due_date) return 1 // A sem data vai para o fim
-    if (!bInstallment?.due_date) return -1 // B sem data vai para o fim
+        // Se uma das datas é inválida, colocar por último automaticidade
+        if (!aInstallment?.due_date && !bInstallment?.due_date) {
+          return 0 // Ambas sem data, manter ordem atual
+        }
+        if (!aInstallment?.due_date) return 1 // A sem data vai para o fim
+        if (!bInstallment?.due_date) return -1 // B sem data vai para o fim
 
-    // Para dívidas não pagas: ordenar por proximidade da data (mais próximas primeiro)
-    if (!a.paid_off && !b.paid_off) {
-      return aDate.getTime() - bDate.getTime()
-    }
+        // Para dívidas não pagas: ordenar por proximidade da data (mais próximas primeiro)
+        if (!a.paid_off && !b.paid_off) {
+          return aDate.getTime() - bDate.getTime()
+        }
 
-    // Para dívidas pagas: pode ordenar por data de vencimento também
-    return aDate.getTime() - bDate.getTime()
-  })
+        // Para dívidas pagas: pode ordenar por data de vencimento também
+        return aDate.getTime() - bDate.getTime()
+      })
+    : []
 
   // Função para pegar o progresso da divida como um todo
   const getProgressOfPaidInstallments = (debtId: number | undefined) => {

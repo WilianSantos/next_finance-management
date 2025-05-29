@@ -25,6 +25,7 @@ export const formatPrice = (price: number | undefined = 0) => {
 
 export const formatDate = (dateString: string | undefined): string => {
   if (!dateString) return ''
-  const date = new Date(dateString)
-  return date.toLocaleDateString('pt-BR')
+
+  const [year, month, day] = dateString.split('-')
+  return `${day}/${month}/${year}`
 }

@@ -23,4 +23,8 @@ export interface Transaction {
   user: number
   /** @nullable */
   category?: number | null
+  /** @nullable */
+  debt?: number | null
+  /** @nullable */
+  installment?: number | null
 }
