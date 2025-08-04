@@ -17,7 +17,6 @@ export interface Transaction {
    */
   description: string
   date: string
-  recurring?: boolean
   /** @nullable */
   notes?: string | null
   user: number

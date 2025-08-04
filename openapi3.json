@@ -564,6 +564,187 @@
             },
             "parameters": []
         },
+        "/finance/transaction/monthly-balance-category/": {
+            "get": {
+                "operationId": "finance_transaction_get_monthly_balance_category",
+                "summary": "Resumo financeiro mensal por categoria",
+                "description": "Retorna o total de receitas e despesas do mês atual agrupadas por categoria para o usuário autenticado.",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "A search term.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "ordering",
+                        "in": "query",
+                        "description": "Which field to use when ordering the results.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "balance": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "name": {
+                                                        "description": "Nome da categoria",
+                                                        "type": "string"
+                                                    },
+                                                    "income": {
+                                                        "description": "Total de receitas da categoria no mês atual",
+                                                        "type": "number"
+                                                    },
+                                                    "expense": {
+                                                        "description": "Total de despesas da categoria no mês atual",
+                                                        "type": "number"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": []
+        },
+        "/finance/transaction/monthly-balance/": {
+            "get": {
+                "operationId": "finance_transaction_get_monthly_balance",
+                "summary": "Resumo financeiro do mês atual",
+                "description": "Retorna as transações do tipo receita e despesa do mês atual para o usuário autenticado.",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "A search term.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "ordering",
+                        "in": "query",
+                        "description": "Which field to use when ordering the results.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "income": {
+                                            "type": "number"
+                                        },
+                                        "expense": {
+                                            "type": "number"
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": []
+        },
+        "/finance/transaction/six-month-balance/": {
+            "get": {
+                "operationId": "finance_transaction_get_six_month_balance",
+                "summary": "Resumo financeiro dos últimos 6 meses",
+                "description": "Retorna o total de receitas e despesas de cada um dos últimos 6 meses para o usuário autenticado.",
+                "parameters": [
+                    {
+                        "name": "search",
+                        "in": "query",
+                        "description": "A search term.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    },
+                    {
+                        "name": "ordering",
+                        "in": "query",
+                        "description": "Which field to use when ordering the results.",
+                        "required": false,
+                        "schema": {
+                            "type": "string"
+                        }
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "balance": {
+                                            "type": "array",
+                                            "items": {
+                                                "type": "object",
+                                                "properties": {
+                                                    "name": {
+                                                        "description": "Mês/Ano no formato 'Mai/2025'",
+                                                        "type": "string"
+                                                    },
+                                                    "income": {
+                                                        "description": "Total de receitas do mês",
+                                                        "type": "number"
+                                                    },
+                                                    "expense": {
+                                                        "description": "Total de despesas do mês",
+                                                        "type": "number"
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "tags": [
+                    "finance"
+                ]
+            },
+            "parameters": []
+        },
         "/finance/transaction/{id}/": {
             "get": {
                 "operationId": "finance_transaction_read",
@@ -1091,7 +1272,6 @@
             "Category": {
                 "required": [
                     "name",
-                    "type",
                     "user"
                 ],
                 "type": "object",
@@ -1106,15 +1286,6 @@
                         "type": "string",
                         "maxLength": 100,
                         "minLength": 1
-                    },
-                    "type": {
-                        "title": "Type",
-                        "type": "string",
-                        "enum": [
-                            "income",
-                            "expense",
-                            "both"
-                        ]
                     },
                     "user": {
                         "title": "User",
@@ -1247,10 +1418,6 @@
                         "title": "Date",
                         "type": "string",
                         "format": "date"
-                    },
-                    "recurring": {
-                        "title": "Recurring",
-                        "type": "boolean"
                     },
                     "notes": {
                         "title": "Notes",

@@ -44,6 +44,7 @@ export default function Transacoes({ params }: { params: { id: string } }) {
   const [modalOpen, setModalOpen] = useState(false)
   const [searchTransaction, setSearchTransaction] = useState('')
   const [messageSuccess, setMessageSuccess] = useState('')
+  const [seeAllHistory, setSeeAllHistory] = useState(false)
 
   const { data: dataTransactionList } = useFinanceTransactionList({
     search: searchTransaction,
@@ -52,7 +53,22 @@ export default function Transacoes({ params }: { params: { id: string } }) {
   const { data: dataCategory } = useFinanceCategoryList()
   const { mutate: mutateTransactionDelete } = useFinanceTransactionDelete()
 
+  const currentMonthTransactions = dataTransactionList?.filter((item) => {
+    const today = new Date()
+    const itemDate = new Date(item.date)
+
+    return (
+      itemDate.getMonth() === today.getMonth() &&
+      itemDate.getFullYear() === today.getFullYear()
+    )
+  })
+
   const transactions = dataTransactionList
+
+  const visibleTransactions = seeAllHistory
+    ? (transactions ?? [])
+    : (currentMonthTransactions ?? [])
+
   const categories = dataCategory
 
   const queryClient = useQueryClient()
@@ -156,16 +172,16 @@ export default function Transacoes({ params }: { params: { id: string } }) {
         <Card>
           <CardContent className="p-0">
             <div className="space-y-0">
-              {transactions ? (
-                transactions.map((item, index) => {
-                  return (
+              {visibleTransactions && visibleTransactions.length > 0 ? (
+                <>
+                  {visibleTransactions.map((item, index, array) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between"
+                      className="flex flex-col lg:flex-row items-center justify-between"
                     >
                       <div
-                        className={`flex items-center justify-between p-4 w-full ${
-                          index !== transactions?.length - 1
+                        className={`flex flex-col lg:flex-row items-center justify-between p-4 w-full ${
+                          index !== array.length - 1
                             ? 'border-b border-gray-100'
                             : ''
                         }`}
@@ -197,11 +213,16 @@ export default function Transacoes({ params }: { params: { id: string } }) {
                           </div>
                         </div>
                         <div
-                          className={`font-semibold ${item.type === 'income' ? 'text-green-600' : 'text-red-600'}`}
+                          className={`font-semibold ${
+                            item.type === 'income'
+                              ? 'text-green-600'
+                              : 'text-red-600'
+                          }`}
                         >
                           {formatPrice(Number(item.amount))}
                         </div>
                       </div>
+
                       <DropdownMenu>
                         <DropdownMenuTrigger asChild>
                           <Button variant="ghost" size="sm">
@@ -224,12 +245,20 @@ export default function Transacoes({ params }: { params: { id: string } }) {
                         </DropdownMenuContent>
                       </DropdownMenu>
                     </div>
-                  )
-                })
+                  ))}
+
+                  <div>
+                    <Button
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => setSeeAllHistory(!seeAllHistory)}
+                    >
+                      {seeAllHistory ? 'Ver menos' : 'Ver todo histórico'}
+                    </Button>
+                  </div>
+                </>
               ) : (
-                <div>
-                  <p>Sem registros</p>
-                </div>
+                <p>Sem registros</p>
               )}
             </div>
           </CardContent>

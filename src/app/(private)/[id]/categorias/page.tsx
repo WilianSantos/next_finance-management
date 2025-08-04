@@ -2,15 +2,7 @@
 
 import { use, useState } from 'react'
 import { useQueryClient } from '@tanstack/react-query'
-import {
-  Plus,
-  DollarSign,
-  ArrowUpDown,
-  Edit,
-  Trash2,
-  ArrowDown,
-  ArrowUp
-} from 'lucide-react'
+import { Plus, DollarSign, Edit, Trash2 } from 'lucide-react'
 
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
@@ -67,23 +59,6 @@ export default function CategoriesPage({ params }: { params: { id: string } }) {
     }
   }
 
-  const getDisplayType = (type: string) => {
-    if (type === 'income' || type === 'Income') return 'Receita'
-    if (type === 'expense' || type === 'Expense') return 'Despesa'
-    if (type === 'both' || type === 'Both') return 'Ambos'
-  }
-
-  const getIconType = (type: string) => {
-    if (type === 'income' || type === 'Income')
-      return <ArrowUp className="w-3 h-3 text-green-600" />
-    if (type === 'expense' || type === 'Expense')
-      return <ArrowDown className="w-3 h-3 text-red-600" />
-    if (type === 'both' || type === 'Both')
-      return <ArrowUpDown className="w-3 h-3 text-blue-600" />
-
-    return null
-  }
-
   return (
     <div className="max-w-4xl mx-auto p-6">
       <div className="mb-8">
@@ -106,10 +81,6 @@ export default function CategoriesPage({ params }: { params: { id: string } }) {
                         <div>
                           <div className="font-medium text-gray-900">
                             {category.name}
-                          </div>
-                          <div className="flex items-center gap-1 text-sm text-gray-600">
-                            {getIconType(category.type)}
-                            <span>{getDisplayType(category.type)}</span>
                           </div>
                         </div>
                       </div>

@@ -30,8 +30,27 @@ import {
   useFinanceDebtPartialUpdate
 } from '@/client/finance/finance'
 import { formatDate, formatPrice } from '@/lib/utils'
-import { Debt } from '@/client/schemas'
+import { Debt, DebtInstallment } from '@/client/schemas'
 import { useQueryClient } from '@tanstack/react-query'
+
+// Função para pegar o progresso da divida como um todo
+export const getProgressOfPaidInstallments = (
+  debtId: number | undefined,
+  debtInstallmentList: DebtInstallment[] | undefined
+) => {
+  if (debtInstallmentList) {
+    const installments = debtInstallmentList.filter(
+      (item) => item.debt === debtId
+    )
+
+    const total = installments.length
+    const paid = installments.filter((item) => item.paid).length
+
+    const percentage = total === 0 ? 0 : (paid / total) * 100
+
+    return Number(percentage.toFixed(2))
+  }
+}
 
 export default function DebtPage({ params }: { params: { id: string } }) {
   const [modalOpen, setModalOpen] = useState(false)
@@ -104,22 +123,6 @@ export default function DebtPage({ params }: { params: { id: string } }) {
         return aDate.getTime() - bDate.getTime()
       })
     : []
-
-  // Função para pegar o progresso da divida como um todo
-  const getProgressOfPaidInstallments = (debtId: number | undefined) => {
-    if (debtInstallmentList) {
-      const installments = debtInstallmentList.filter(
-        (item) => item.debt === debtId
-      )
-
-      const total = installments.length
-      const paid = installments.filter((item) => item.paid).length
-
-      const percentage = total === 0 ? 0 : (paid / total) * 100
-
-      return Number(percentage.toFixed(2))
-    }
-  }
 
   const handlePaidDebtInstallment = (id: number | undefined) => {
     const installment = getCurrentInstallment(id)
@@ -319,11 +322,18 @@ export default function DebtPage({ params }: { params: { id: string } }) {
                             Progresso
                           </span>
                           <span className="text-sm font-medium">
-                            {getProgressOfPaidInstallments(debt.id)}%
+                            {getProgressOfPaidInstallments(
+                              debt.id,
+                              debtInstallmentList
+                            )}
+                            %
                           </span>
                         </div>
                         <Progress
-                          value={getProgressOfPaidInstallments(debt.id)}
+                          value={getProgressOfPaidInstallments(
+                            debt.id,
+                            debtInstallmentList
+                          )}
                           className="h-2"
                         />
                       </div>

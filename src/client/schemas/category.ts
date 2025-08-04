@@ -5,7 +5,6 @@
  * Gerenciador de dividas
  * OpenAPI spec version: v1
  */
-import type { CategoryType } from './categoryType'
 
 export interface Category {
   readonly id?: number
@@ -14,6 +13,5 @@ export interface Category {
    * @maxLength 100
    */
   name: string
-  type: CategoryType
   user: number
 }

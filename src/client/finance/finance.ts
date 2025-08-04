@@ -28,9 +28,13 @@ import type {
   DebtBody,
   DebtInstallment,
   DebtInstallmentBody,
-  FinanceCategoryListParams,
-  FinanceDebtInstallmentListParams,
   FinanceDebtListParams,
+  FinanceTransactionGetMonthlyBalance200,
+  FinanceTransactionGetMonthlyBalanceCategory200,
+  FinanceTransactionGetMonthlyBalanceCategoryParams,
+  FinanceTransactionGetMonthlyBalanceParams,
+  FinanceTransactionGetSixMonthBalance200,
+  FinanceTransactionGetSixMonthBalanceParams,
   FinanceTransactionListParams,
   FinanceUserSummaryListParams,
   Message,
@@ -123,46 +127,39 @@ export const useFinanceAuthCreate = <TError = unknown, TContext = unknown>(
   return useMutation(mutationOptions, queryClient)
 }
 export const financeCategoryList = (
-  params?: FinanceCategoryListParams,
   options?: SecondParameter<typeof customFetcher>,
   signal?: AbortSignal
 ) => {
   return customFetcher<Category[]>(
-    { url: `/finance/category/`, method: 'GET', params, signal },
+    { url: `/finance/category/`, method: 'GET', signal },
     options
   )
 }
 
-export const getFinanceCategoryListQueryKey = (
-  params?: FinanceCategoryListParams
-) => {
-  return [`/finance/category/`, ...(params ? [params] : [])] as const
+export const getFinanceCategoryListQueryKey = () => {
+  return [`/finance/category/`] as const
 }
 
 export const getFinanceCategoryListQueryOptions = <
   TData = Awaited<ReturnType<typeof financeCategoryList>>,
   TError = unknown
->(
-  params?: FinanceCategoryListParams,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof financeCategoryList>>,
-        TError,
-        TData
-      >
+>(options?: {
+  query?: Partial<
+    UseQueryOptions<
+      Awaited<ReturnType<typeof financeCategoryList>>,
+      TError,
+      TData
     >
-    request?: SecondParameter<typeof customFetcher>
-  }
-) => {
+  >
+  request?: SecondParameter<typeof customFetcher>
+}) => {
   const { query: queryOptions, request: requestOptions } = options ?? {}
 
-  const queryKey =
-    queryOptions?.queryKey ?? getFinanceCategoryListQueryKey(params)
+  const queryKey = queryOptions?.queryKey ?? getFinanceCategoryListQueryKey()
 
   const queryFn: QueryFunction<
     Awaited<ReturnType<typeof financeCategoryList>>
-  > = ({ signal }) => financeCategoryList(params, requestOptions, signal)
+  > = ({ signal }) => financeCategoryList(requestOptions, signal)
 
   return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
     Awaited<ReturnType<typeof financeCategoryList>>,
@@ -180,7 +177,6 @@ export function useFinanceCategoryList<
   TData = Awaited<ReturnType<typeof financeCategoryList>>,
   TError = unknown
 >(
-  params: undefined | FinanceCategoryListParams,
   options: {
     query: Partial<
       UseQueryOptions<
@@ -207,7 +203,6 @@ export function useFinanceCategoryList<
   TData = Awaited<ReturnType<typeof financeCategoryList>>,
   TError = unknown
 >(
-  params?: FinanceCategoryListParams,
   options?: {
     query?: Partial<
       UseQueryOptions<
@@ -234,7 +229,6 @@ export function useFinanceCategoryList<
   TData = Awaited<ReturnType<typeof financeCategoryList>>,
   TError = unknown
 >(
-  params?: FinanceCategoryListParams,
   options?: {
     query?: Partial<
       UseQueryOptions<
@@ -254,7 +248,6 @@ export function useFinanceCategoryList<
   TData = Awaited<ReturnType<typeof financeCategoryList>>,
   TError = unknown
 >(
-  params?: FinanceCategoryListParams,
   options?: {
     query?: Partial<
       UseQueryOptions<
@@ -269,7 +262,7 @@ export function useFinanceCategoryList<
 ): UseQueryResult<TData, TError> & {
   queryKey: DataTag<QueryKey, TData, TError>
 } {
-  const queryOptions = getFinanceCategoryListQueryOptions(params, options)
+  const queryOptions = getFinanceCategoryListQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
@@ -766,46 +759,40 @@ export const useFinanceCategoryDelete = <TError = unknown, TContext = unknown>(
   return useMutation(mutationOptions, queryClient)
 }
 export const financeDebtInstallmentList = (
-  params?: FinanceDebtInstallmentListParams,
   options?: SecondParameter<typeof customFetcher>,
   signal?: AbortSignal
 ) => {
   return customFetcher<DebtInstallment[]>(
-    { url: `/finance/debt-installment/`, method: 'GET', params, signal },
+    { url: `/finance/debt-installment/`, method: 'GET', signal },
     options
   )
 }
 
-export const getFinanceDebtInstallmentListQueryKey = (
-  params?: FinanceDebtInstallmentListParams
-) => {
-  return [`/finance/debt-installment/`, ...(params ? [params] : [])] as const
+export const getFinanceDebtInstallmentListQueryKey = () => {
+  return [`/finance/debt-installment/`] as const
 }
 
 export const getFinanceDebtInstallmentListQueryOptions = <
   TData = Awaited<ReturnType<typeof financeDebtInstallmentList>>,
   TError = unknown
->(
-  params?: FinanceDebtInstallmentListParams,
-  options?: {
-    query?: Partial<
-      UseQueryOptions<
-        Awaited<ReturnType<typeof financeDebtInstallmentList>>,
-        TError,
-        TData
-      >
+>(options?: {
+  query?: Partial<
+    UseQueryOptions<
+      Awaited<ReturnType<typeof financeDebtInstallmentList>>,
+      TError,
+      TData
     >
-    request?: SecondParameter<typeof customFetcher>
-  }
-) => {
+  >
+  request?: SecondParameter<typeof customFetcher>
+}) => {
   const { query: queryOptions, request: requestOptions } = options ?? {}
 
   const queryKey =
-    queryOptions?.queryKey ?? getFinanceDebtInstallmentListQueryKey(params)
+    queryOptions?.queryKey ?? getFinanceDebtInstallmentListQueryKey()
 
   const queryFn: QueryFunction<
     Awaited<ReturnType<typeof financeDebtInstallmentList>>
-  > = ({ signal }) => financeDebtInstallmentList(params, requestOptions, signal)
+  > = ({ signal }) => financeDebtInstallmentList(requestOptions, signal)
 
   return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
     Awaited<ReturnType<typeof financeDebtInstallmentList>>,
@@ -823,7 +810,6 @@ export function useFinanceDebtInstallmentList<
   TData = Awaited<ReturnType<typeof financeDebtInstallmentList>>,
   TError = unknown
 >(
-  params: undefined | FinanceDebtInstallmentListParams,
   options: {
     query: Partial<
       UseQueryOptions<
@@ -850,7 +836,6 @@ export function useFinanceDebtInstallmentList<
   TData = Awaited<ReturnType<typeof financeDebtInstallmentList>>,
   TError = unknown
 >(
-  params?: FinanceDebtInstallmentListParams,
   options?: {
     query?: Partial<
       UseQueryOptions<
@@ -877,7 +862,6 @@ export function useFinanceDebtInstallmentList<
   TData = Awaited<ReturnType<typeof financeDebtInstallmentList>>,
   TError = unknown
 >(
-  params?: FinanceDebtInstallmentListParams,
   options?: {
     query?: Partial<
       UseQueryOptions<
@@ -897,7 +881,6 @@ export function useFinanceDebtInstallmentList<
   TData = Awaited<ReturnType<typeof financeDebtInstallmentList>>,
   TError = unknown
 >(
-  params?: FinanceDebtInstallmentListParams,
   options?: {
     query?: Partial<
       UseQueryOptions<
@@ -912,10 +895,7 @@ export function useFinanceDebtInstallmentList<
 ): UseQueryResult<TData, TError> & {
   queryKey: DataTag<QueryKey, TData, TError>
 } {
-  const queryOptions = getFinanceDebtInstallmentListQueryOptions(
-    params,
-    options
-  )
+  const queryOptions = getFinanceDebtInstallmentListQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as UseQueryResult<
     TData,
@@ -2390,6 +2370,560 @@ export const useFinanceTransactionCreate = <
 
   return useMutation(mutationOptions, queryClient)
 }
+/**
+ * Retorna o total de receitas e despesas do mês atual agrupadas por categoria para o usuário autenticado.
+ * @summary Resumo financeiro mensal por categoria
+ */
+export const financeTransactionGetMonthlyBalanceCategory = (
+  params?: FinanceTransactionGetMonthlyBalanceCategoryParams,
+  options?: SecondParameter<typeof customFetcher>,
+  signal?: AbortSignal
+) => {
+  return customFetcher<FinanceTransactionGetMonthlyBalanceCategory200>(
+    {
+      url: `/finance/transaction/monthly-balance-category/`,
+      method: 'GET',
+      params,
+      signal
+    },
+    options
+  )
+}
+
+export const getFinanceTransactionGetMonthlyBalanceCategoryQueryKey = (
+  params?: FinanceTransactionGetMonthlyBalanceCategoryParams
+) => {
+  return [
+    `/finance/transaction/monthly-balance-category/`,
+    ...(params ? [params] : [])
+  ] as const
+}
+
+export const getFinanceTransactionGetMonthlyBalanceCategoryQueryOptions = <
+  TData = Awaited<
+    ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>
+  >,
+  TError = unknown
+>(
+  params?: FinanceTransactionGetMonthlyBalanceCategoryParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof customFetcher>
+  }
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {}
+
+  const queryKey =
+    queryOptions?.queryKey ??
+    getFinanceTransactionGetMonthlyBalanceCategoryQueryKey(params)
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>>
+  > = ({ signal }) =>
+    financeTransactionGetMonthlyBalanceCategory(params, requestOptions, signal)
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type FinanceTransactionGetMonthlyBalanceCategoryQueryResult =
+  NonNullable<
+    Awaited<ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>>
+  >
+export type FinanceTransactionGetMonthlyBalanceCategoryQueryError = unknown
+
+export function useFinanceTransactionGetMonthlyBalanceCategory<
+  TData = Awaited<
+    ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>
+  >,
+  TError = unknown
+>(
+  params: undefined | FinanceTransactionGetMonthlyBalanceCategoryParams,
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<
+            ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>
+          >,
+          TError,
+          Awaited<
+            ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>
+          >
+        >,
+        'initialData'
+      >
+    request?: SecondParameter<typeof customFetcher>
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useFinanceTransactionGetMonthlyBalanceCategory<
+  TData = Awaited<
+    ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>
+  >,
+  TError = unknown
+>(
+  params?: FinanceTransactionGetMonthlyBalanceCategoryParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<
+            ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>
+          >,
+          TError,
+          Awaited<
+            ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>
+          >
+        >,
+        'initialData'
+      >
+    request?: SecondParameter<typeof customFetcher>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useFinanceTransactionGetMonthlyBalanceCategory<
+  TData = Awaited<
+    ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>
+  >,
+  TError = unknown
+>(
+  params?: FinanceTransactionGetMonthlyBalanceCategoryParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof customFetcher>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+/**
+ * @summary Resumo financeiro mensal por categoria
+ */
+
+export function useFinanceTransactionGetMonthlyBalanceCategory<
+  TData = Awaited<
+    ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>
+  >,
+  TError = unknown
+>(
+  params?: FinanceTransactionGetMonthlyBalanceCategoryParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof financeTransactionGetMonthlyBalanceCategory>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof customFetcher>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+} {
+  const queryOptions =
+    getFinanceTransactionGetMonthlyBalanceCategoryQueryOptions(params, options)
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+  query.queryKey = queryOptions.queryKey
+
+  return query
+}
+
+/**
+ * Retorna as transações do tipo receita e despesa do mês atual para o usuário autenticado.
+ * @summary Resumo financeiro do mês atual
+ */
+export const financeTransactionGetMonthlyBalance = (
+  params?: FinanceTransactionGetMonthlyBalanceParams,
+  options?: SecondParameter<typeof customFetcher>,
+  signal?: AbortSignal
+) => {
+  return customFetcher<FinanceTransactionGetMonthlyBalance200>(
+    {
+      url: `/finance/transaction/monthly-balance/`,
+      method: 'GET',
+      params,
+      signal
+    },
+    options
+  )
+}
+
+export const getFinanceTransactionGetMonthlyBalanceQueryKey = (
+  params?: FinanceTransactionGetMonthlyBalanceParams
+) => {
+  return [
+    `/finance/transaction/monthly-balance/`,
+    ...(params ? [params] : [])
+  ] as const
+}
+
+export const getFinanceTransactionGetMonthlyBalanceQueryOptions = <
+  TData = Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>,
+  TError = unknown
+>(
+  params?: FinanceTransactionGetMonthlyBalanceParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof customFetcher>
+  }
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {}
+
+  const queryKey =
+    queryOptions?.queryKey ??
+    getFinanceTransactionGetMonthlyBalanceQueryKey(params)
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>
+  > = ({ signal }) =>
+    financeTransactionGetMonthlyBalance(params, requestOptions, signal)
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type FinanceTransactionGetMonthlyBalanceQueryResult = NonNullable<
+  Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>
+>
+export type FinanceTransactionGetMonthlyBalanceQueryError = unknown
+
+export function useFinanceTransactionGetMonthlyBalance<
+  TData = Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>,
+  TError = unknown
+>(
+  params: undefined | FinanceTransactionGetMonthlyBalanceParams,
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>,
+          TError,
+          Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>
+        >,
+        'initialData'
+      >
+    request?: SecondParameter<typeof customFetcher>
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useFinanceTransactionGetMonthlyBalance<
+  TData = Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>,
+  TError = unknown
+>(
+  params?: FinanceTransactionGetMonthlyBalanceParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>,
+          TError,
+          Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>
+        >,
+        'initialData'
+      >
+    request?: SecondParameter<typeof customFetcher>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useFinanceTransactionGetMonthlyBalance<
+  TData = Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>,
+  TError = unknown
+>(
+  params?: FinanceTransactionGetMonthlyBalanceParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof customFetcher>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+/**
+ * @summary Resumo financeiro do mês atual
+ */
+
+export function useFinanceTransactionGetMonthlyBalance<
+  TData = Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>,
+  TError = unknown
+>(
+  params?: FinanceTransactionGetMonthlyBalanceParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof financeTransactionGetMonthlyBalance>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof customFetcher>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+} {
+  const queryOptions = getFinanceTransactionGetMonthlyBalanceQueryOptions(
+    params,
+    options
+  )
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+  query.queryKey = queryOptions.queryKey
+
+  return query
+}
+
+/**
+ * Retorna o total de receitas e despesas de cada um dos últimos 6 meses para o usuário autenticado.
+ * @summary Resumo financeiro dos últimos 6 meses
+ */
+export const financeTransactionGetSixMonthBalance = (
+  params?: FinanceTransactionGetSixMonthBalanceParams,
+  options?: SecondParameter<typeof customFetcher>,
+  signal?: AbortSignal
+) => {
+  return customFetcher<FinanceTransactionGetSixMonthBalance200>(
+    {
+      url: `/finance/transaction/six-month-balance/`,
+      method: 'GET',
+      params,
+      signal
+    },
+    options
+  )
+}
+
+export const getFinanceTransactionGetSixMonthBalanceQueryKey = (
+  params?: FinanceTransactionGetSixMonthBalanceParams
+) => {
+  return [
+    `/finance/transaction/six-month-balance/`,
+    ...(params ? [params] : [])
+  ] as const
+}
+
+export const getFinanceTransactionGetSixMonthBalanceQueryOptions = <
+  TData = Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>,
+  TError = unknown
+>(
+  params?: FinanceTransactionGetSixMonthBalanceParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof customFetcher>
+  }
+) => {
+  const { query: queryOptions, request: requestOptions } = options ?? {}
+
+  const queryKey =
+    queryOptions?.queryKey ??
+    getFinanceTransactionGetSixMonthBalanceQueryKey(params)
+
+  const queryFn: QueryFunction<
+    Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>
+  > = ({ signal }) =>
+    financeTransactionGetSixMonthBalance(params, requestOptions, signal)
+
+  return { queryKey, queryFn, ...queryOptions } as UseQueryOptions<
+    Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>,
+    TError,
+    TData
+  > & { queryKey: DataTag<QueryKey, TData, TError> }
+}
+
+export type FinanceTransactionGetSixMonthBalanceQueryResult = NonNullable<
+  Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>
+>
+export type FinanceTransactionGetSixMonthBalanceQueryError = unknown
+
+export function useFinanceTransactionGetSixMonthBalance<
+  TData = Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>,
+  TError = unknown
+>(
+  params: undefined | FinanceTransactionGetSixMonthBalanceParams,
+  options: {
+    query: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>,
+          TError,
+          Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>
+        >,
+        'initialData'
+      >
+    request?: SecondParameter<typeof customFetcher>
+  },
+  queryClient?: QueryClient
+): DefinedUseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useFinanceTransactionGetSixMonthBalance<
+  TData = Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>,
+  TError = unknown
+>(
+  params?: FinanceTransactionGetSixMonthBalanceParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>,
+        TError,
+        TData
+      >
+    > &
+      Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>,
+          TError,
+          Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>
+        >,
+        'initialData'
+      >
+    request?: SecondParameter<typeof customFetcher>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+export function useFinanceTransactionGetSixMonthBalance<
+  TData = Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>,
+  TError = unknown
+>(
+  params?: FinanceTransactionGetSixMonthBalanceParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof customFetcher>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+}
+/**
+ * @summary Resumo financeiro dos últimos 6 meses
+ */
+
+export function useFinanceTransactionGetSixMonthBalance<
+  TData = Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>,
+  TError = unknown
+>(
+  params?: FinanceTransactionGetSixMonthBalanceParams,
+  options?: {
+    query?: Partial<
+      UseQueryOptions<
+        Awaited<ReturnType<typeof financeTransactionGetSixMonthBalance>>,
+        TError,
+        TData
+      >
+    >
+    request?: SecondParameter<typeof customFetcher>
+  },
+  queryClient?: QueryClient
+): UseQueryResult<TData, TError> & {
+  queryKey: DataTag<QueryKey, TData, TError>
+} {
+  const queryOptions = getFinanceTransactionGetSixMonthBalanceQueryOptions(
+    params,
+    options
+  )
+
+  const query = useQuery(queryOptions, queryClient) as UseQueryResult<
+    TData,
+    TError
+  > & { queryKey: DataTag<QueryKey, TData, TError> }
+
+  query.queryKey = queryOptions.queryKey
+
+  return query
+}
+
 export const financeTransactionRead = (
   id: number,
   options?: SecondParameter<typeof customFetcher>,
